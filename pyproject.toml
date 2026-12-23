@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "moonboard-grader"
+version = "0.1.0"
+description = "Predict the grade of MoonBoard problems from their holds"
+requires-python = ">=3.12"
+# Loose names here say what we need; requirements.lock records the exact versions used.
+dependencies = ["numpy", "pandas", "scikit-learn", "matplotlib"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# Errors, unused code, import order, likely bugs, outdated syntax.
+select = ["E", "F", "I", "B", "UP"]

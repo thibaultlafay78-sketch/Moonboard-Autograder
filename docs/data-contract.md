@@ -1,0 +1,48 @@
+# Data contract: MoonBoard 2016, 40°
+
+What the data is, and what we may use it for. Code must follow this file.
+
+## Source
+
+[jrchang612/MoonBoardRNN](https://github.com/jrchang612/MoonBoardRNN), folder `raw_data`, downloaded
+2026-12-23 to `data/raw/moonboard_2016/`.
+
+| File | Content | SHA-256 (start) |
+|---|---|---|
+| `moonGen_scrape_2016_final` | 30,642 problems (pickle) | `19c5322b6d0d446a` |
+| `HoldFeature2016LeftHand.csv` | Expert score per hold, left hand | `5d7e17bf990e7a76` |
+| `HoldFeature2016RightHand.csv` | Expert score per hold, right hand | `5ee57e432cc27b32` |
+| `HoldFeature2016.xlsx` | Hold features (not examined yet) | `d59dc8bb42bfd097` |
+
+**Licence:** the repository is Apache-2.0, but its authors scraped the problems from the MoonBoard
+website. Their licence may not cover that content, so we use it locally and do not redistribute it.
+
+**Safety:** a pickle can run code when loaded. This one was scanned and holds only plain data. Load it
+with an unpickler that blocks all imports, and check the hash first.
+
+## Fields
+
+One row is one problem; the key is the problem ID.
+
+| Field | Use |
+|---|---|
+| `start`, `mid`, `end` | **Input.** Lists of `[column, row]`; column 0-10, row 1-17 as observed |
+| `grade` | **Label** |
+| `is_benchmark` | Splitting only: benchmarks are the test set |
+| `repeats` | Filtering or weighting only |
+| `user_grade` | Analysis only. It is nearly the answer, so using it as input is leakage |
+| `setter`, `url` | **Drop.** Names and cities are personal data |
+
+`repeats`, `user_grade` and `is_benchmark` do not exist for a brand-new problem, so the model must
+never see them as inputs.
+
+## Known issues
+
+- 6B+ is 33% of problems; 8A and above is under 1%.
+- 5,525 problems have no repeats, so nobody confirmed the grade.
+- 67 problems repeat an identical layout: keep copies on the same side of the split.
+- Only 367 benchmarks, so test scores carry roughly ±4 points of uncertainty.
+- 9 problems are graded 6B, below the board's usual 6B+ minimum.
+- A few have odd hold counts, such as 8 start holds or 4 finish holds.
+- 141 distinct holds are used; a paper lists 142 for this board.
+- The scrape dates from about 2020, so newer problems are missing.
