@@ -49,6 +49,12 @@ Applied in this order by `moonboard_grader.data.clean`:
 30,642 raw problems become 30,570, with all 367 benchmarks kept. Every removal and its reason is written to
 `data/processed/moonboard_2016/rejected.csv`.
 
+## Hold scores
+
+The hold files call their score `Difficulties`, but **a higher score means a better hold**: harder problems
+use holds with lower scores. We take the better of the two hands. The scores are the opinion of a few
+climbers, not a measurement.
+
 ## Known issues
 
 - 6B+ is 33% of problems; 8A and above is under 1%.
@@ -56,6 +62,7 @@ Applied in this order by `moonboard_grader.data.clean`:
 - About 50 problems use the same holds as another with different roles: keep them on the same side of the
   split.
 - Only 367 benchmarks, so test scores carry roughly ±4 points of uncertainty.
+- 8B+ looks unreliable: its 24 problems use better and more holds than 8A, and most were never repeated.
 - 9 problems are graded 6B, below the board's usual 6B+ minimum.
 - 140 holds have expert scores. One more position appears in the raw data, in a single rejected problem;
   a paper lists 142 holds for this board.

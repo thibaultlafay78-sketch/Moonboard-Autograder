@@ -19,6 +19,8 @@ Predicts the grade of a MoonBoard problem from its holds. An educational project
 References: [Board-to-Board](https://arxiv.org/abs/2311.12419), 2016 benchmarks. Its test set differs
 from ours, so the comparison is approximate.
 
+What the data looks like: [docs/exploration.md](docs/exploration.md).
+
 ## Setup (Windows)
 
 ```powershell
