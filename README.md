@@ -28,4 +28,11 @@ py -3.14 -m venv .venv
 .venv\Scripts\python -m pytest
 ```
 
-Data is not in this repository. See [docs/data-contract.md](docs/data-contract.md).
+## Data
+
+Data is not in this repository. Download the files listed in
+[docs/data-contract.md](docs/data-contract.md), then build the clean dataset:
+
+```powershell
+.venv\Scripts\python -m moonboard_grader.prepare_data
+```

@@ -36,13 +36,27 @@ One row is one problem; the key is the problem ID.
 `repeats`, `user_grade` and `is_benchmark` do not exist for a brand-new problem, so the model must
 never see them as inputs.
 
+## Cleaning rules
+
+Applied in this order by `moonboard_grader.data.clean`:
+
+1. **Repair:** remove holds listed more than once in the same role. 20 kept problems needed this,
+   including 2 benchmarks; some were one problem saved three or four times over.
+2. **Reject impossible problems:** not 1-2 start holds, not 1-2 finish holds, a finish hold off the top
+   row, a hold in two roles, an unknown hold or an unknown grade. 2 problems.
+3. **Remove duplicates:** for identical layouts, keep the benchmark, else the most repeated. 70 problems.
+
+30,642 raw problems become 30,570, with all 367 benchmarks kept. Every removal and its reason is written to
+`data/processed/moonboard_2016/rejected.csv`.
+
 ## Known issues
 
 - 6B+ is 33% of problems; 8A and above is under 1%.
 - 5,525 problems have no repeats, so nobody confirmed the grade.
-- 67 problems repeat an identical layout: keep copies on the same side of the split.
+- About 50 problems use the same holds as another with different roles: keep them on the same side of the
+  split.
 - Only 367 benchmarks, so test scores carry roughly ±4 points of uncertainty.
 - 9 problems are graded 6B, below the board's usual 6B+ minimum.
-- A few have odd hold counts, such as 8 start holds or 4 finish holds.
-- 141 distinct holds are used; a paper lists 142 for this board.
+- 140 holds have expert scores. One more position appears in the raw data, in a single rejected problem;
+  a paper lists 142 holds for this board.
 - The scrape dates from about 2020, so newer problems are missing.
