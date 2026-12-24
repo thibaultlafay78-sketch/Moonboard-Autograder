@@ -77,6 +77,12 @@ def load_hold_scores(left_hand: Path, right_hand: Path) -> dict[Hold, int]:
     return {hold: max(left[hold], right[hold]) for hold in left}
 
 
+def load_hand_preferences(left_hand: Path, right_hand: Path) -> dict[Hold, int]:
+    """Read which hand each hold suits better: 1 right, -1 left, 0 both equally."""
+    left, right = _read_scores(left_hand), _read_scores(right_hand)
+    return {hold: (right[hold] > left[hold]) - (right[hold] < left[hold]) for hold in left}
+
+
 def _read_scores(path: Path) -> dict[Hold, int]:
     # utf-8-sig: the file starts with an invisible marker that would corrupt the first column name.
     with path.open(encoding="utf-8-sig", newline="") as file:
