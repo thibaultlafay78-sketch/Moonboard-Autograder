@@ -63,6 +63,43 @@ These are exploration results: over a dozen features were compared on the same p
 looks slightly better than it is. They came from one-off scripts that are not in the repository, and need
 confirming on the validation split.
 
+## Ideas from the literature
+
+We read [Petashvili and Rodda (2023)](https://arxiv.org/abs/2311.12419) and related work, then tried their
+ideas on our data. Each row adds one idea to the number of holds, the mean and worst hold score, the largest
+gap and match-aware reach.
+
+| Added feature | Source | Cross-validated MAE |
+|---|---|---|
+| None | | 1.156 |
+| Learned hold grade: average grade of the problems using each hold | ClimbGen, Kilter study | 1.088 |
+| Hand sequence: hardest move and total effort of the easiest left/right sequence | BetaMove, ClimbGen | 1.109 |
+| Footholds: quality of the holds within foot range | ClimbGen | 1.109 |
+| Path shape: average move, total length, zigzag, width | Kilter study | 1.133 |
+| Second hold rating, from `HoldFeature2016.xlsx` | BetaMove data | 1.141 |
+| Start height, number of start and finish holds | Our addition | 1.152 |
+| All of the above | | 1.031 |
+
+Every addition helped in all five folds. None of these features is in the code yet.
+
+- **Footholds and hand sequence were our biggest gaps.** The average foothold score is the strongest single
+  feature so far (rank correlation -0.69), though it also rises when many good holds are close together.
+- **The learned hold grade can leak.** It is made from the labels, so it must be computed from training
+  problems only, as it was here.
+- **Hard problems may be underestimated.** The BetaMove authors saw this above V8 and suggest that a single
+  very hard move sets the grade. Check the error for each grade.
+- **Human level is modest.** In their small test, experts grading by eye were exactly right 45% of the time
+  and within one grade 87.5% of the time, on the V scale.
+- **Do not compare our MAE with the 0.86 of Petashvili and Rodda.** They measured it on benchmarks, and they
+  stopped training based on that same test set, so it is probably optimistic.
+
+As above, these numbers come from one-off scripts and need confirming on the validation split.
+
+Sources: [BetaMove (Duh and Chang, 2021)](https://arxiv.org/abs/2102.01788);
+[ClimbGen (2026)](https://doi.org/10.1145/3801727.3844922);
+[Kilter Board study (Heijari, 2026)](https://aaltodoc.aalto.fi/items/24254981-3c89-4293-898b-42f747844bfd).
+We could not get the full theses by Stapel (2023) and Kempen (2018).
+
 ## The board
 
 ![Hold usage and grade](figures/board.png)

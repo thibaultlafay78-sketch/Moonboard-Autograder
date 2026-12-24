@@ -12,7 +12,7 @@ What the data is, and what we may use it for. Code must follow this file.
 | `moonGen_scrape_2016_final` | 30,642 problems (pickle) | `19c5322b6d0d446a` |
 | `HoldFeature2016LeftHand.csv` | Expert score per hold, left hand | `5d7e17bf990e7a76` |
 | `HoldFeature2016RightHand.csv` | Expert score per hold, right hand | `5ee57e432cc27b32` |
-| `HoldFeature2016.xlsx` | Hold features (not examined yet) | `d59dc8bb42bfd097` |
+| `HoldFeature2016.xlsx` | Second rating per hold, by pull direction (see Hold scores) | `d59dc8bb42bfd097` |
 
 **Licence:** the repository is Apache-2.0, but its authors scraped the problems from the MoonBoard
 website. Their licence may not cover that content, so we use it locally and do not redistribute it.
@@ -54,6 +54,10 @@ Applied in this order by `moonboard_grader.data.clean`:
 The hold files call their score `Difficulties`, but **a higher score means a better hold**: harder problems
 use holds with lower scores. We take the better of the two hands. The scores are the opinion of a few
 climbers, not a measurement.
+
+`HoldFeature2016.xlsx` holds a second rating: six digits per hold. The authors' code implies that digits 1 to 5
+rate the hold by pull direction, from the left hand's side to the right hand's. The sixth is not explained. The
+code does not use this file yet.
 
 ## Known issues
 
